@@ -15,6 +15,9 @@ replace everything with the new `worker.js`, and click Deploy. Your secrets stay
 
 - `src/index.js` is the readable source.
 - `worker.js` is the same code bundled into one file (with the Anthropic SDK) to paste into Cloudflare.
+  To rebuild it after editing `src/index.js`: in a folder with `@anthropic-ai/sdk@1.6.0` and `esbuild@0.25.0` installed, run
+  `npx esbuild src/index.js --bundle --format=esm --minify --platform=browser --conditions=worker,browser --outfile=worker.js`.
+- The helper answers in the child's language: the app sends `lang` (`ar` or `en`) with each request.
 
 ## Set it up (about 15 minutes)
 
